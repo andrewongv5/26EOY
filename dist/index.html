@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" class="still">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#080f1c">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data: blob:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; font-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data: blob:; media-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; font-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <title>你和 AI 聊出了哪只神奇生物？ · 拾光集 2026</title>
 <link rel="preload" href="assets/ecfd14a8b478864a.webp" as="image" fetchpriority="high">
 <link rel="icon" href="data:,">
@@ -30,19 +30,34 @@ body:not([data-page=home]) #sky{background:linear-gradient(90deg,#0a142179,#0912
 #dust i{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff4c4;box-shadow:0 0 10px 2px #ffc06588;animation:fly 7s infinite ease-in-out}
 #dust i:nth-child(3n){width:1.5px;height:1.5px}
 header{height:calc(var(--bar) + env(safe-area-inset-top));padding:env(safe-area-inset-top) var(--side) 0;display:flex;align-items:center;justify-content:space-between;position:relative;z-index:3}
+header #sound svg{filter:drop-shadow(0 1px 3px #020812)}
 #brand{font:25px var(--display);letter-spacing:.1em;gap:9px;color:var(--paper)}.logo{width:33px;height:33px;color:var(--brass)}
 #brand,.intro,.inputPanel .cap{--display:HomeXiaoWei,"Songti SC",SimSun,serif;--ink:HomeWenKai,KaiTi,"PingFang SC",serif}
 #library{font-size:15px}
+#lights{margin-left:auto;font-size:14px;gap:6px;color:var(--mist)}
+#lights:before{content:"";width:7px;height:7px;border-radius:50%;border:1px solid}
+#lights[aria-pressed=true]{color:var(--brass)}
+#lights[aria-pressed=true]:before{background:currentColor;box-shadow:0 0 8px #ffc265}
+header #sound{margin-left:6px}
+@media(max-width:365px){#library svg{display:none}}
+#sound{margin:0 12px 0 auto;border-radius:50%;color:var(--mist)}
+#sound[aria-pressed=true]{color:var(--brass)}
+#sound[aria-pressed=true] .muted,#sound[aria-pressed=false] .waves{display:none}
+.cap #sound{margin-right:0}
+@media(max-width:450px){#sound{margin-right:4px}.cap #dialogName{font-size:clamp(18px,5.5vw,24px)}}
 .tools{display:flex;gap:18px;align-items:center}
 main{position:relative}
 .spread{width:min(1160px,91vw);min-height:calc(100svh - var(--bar) - var(--foot) - env(safe-area-inset-top) - env(safe-area-inset-bottom));display:grid;grid-template-columns:1.08fr 1fr;gap:clamp(36px,6vw,100px);align-items:center;margin:auto;padding:14px 0}
 .spread.home{grid-template-columns:1fr 1fr;min-height:calc(100svh - var(--bar) - env(safe-area-inset-top));padding:4vh 0 calc(var(--bar) + 3vh)}
 .portal{position:fixed;inset:0 0 0 auto;width:min(65vw,90svh);height:100svh;pointer-events:none;background:var(--door) center / cover;isolation:isolate;mask-image:linear-gradient(90deg,transparent,#000 22%,#000 94%,#000d);z-index:0}
 .beam{position:absolute;inset:0;background:radial-gradient(ellipse 13% 48% at 50% 55%,#ffd4857a,transparent 100%);mix-blend-mode:screen;animation:breathe 4.7s infinite ease-in-out}
-.opening{position:absolute;inset:0;overflow:hidden;perspective:1000px;pointer-events:none;animation:openDoor 1s both}
-.opening::before,.opening::after{content:"";position:absolute;inset:0 50% 0 0;background:var(--door) left center / 200% 100%;transform-origin:left;animation:push .8s .14s cubic-bezier(.6,0,.26,1) both}
+.mote{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff7ca;box-shadow:0 0 4px #ffdf8c,0 0 12px 3px #ffaf4180;animation:drift var(--time) var(--delay) infinite linear}
+.mote:nth-child(3n){width:1.6px;height:1.6px}
+.mote:nth-child(5n){width:4px;height:4px;box-shadow:0 0 6px 2px #ffdb85,0 0 17px 5px #ffb24c66}
+.opening{position:absolute;inset:0;overflow:hidden;perspective:1000px;pointer-events:none;animation:openDoor 1.28s both}
+.opening::before,.opening::after{content:"";position:absolute;inset:0 50% 0 0;background:var(--door) left center / 200% 100%;transform-origin:left;animation:push 1s .18s cubic-bezier(.6,0,.26,1) both}
 .opening::after{inset:0 0 0 50%;background-position:right center;transform-origin:right;--angle:91deg}
-.throughDoor .pageCopy{animation-delay:.54s}
+.throughDoor .pageCopy{animation-delay:.68s}
 .pageCopy{position:relative;width:100%;max-width:495px;min-width:0;animation:arrive .55s both}
 .intro{grid-column:1;margin-left:4%;max-width:560px;animation-duration:.88s}
 .kicker,.rule{display:flex;align-items:center;gap:12px;color:var(--brass);font-size:14px;font-weight:500;letter-spacing:.16em}
@@ -89,6 +104,13 @@ em{font-style:normal;color:#f8d498}
 #png:not([src]){visibility:hidden}
 #outputNote button{margin-left:8px;color:var(--brass);text-decoration:underline}
 .shine{inset:4%;border-radius:0;mix-blend-mode:screen;background:radial-gradient(ellipse,#ffe8a9,#e7984d77 27%,transparent 74%);animation:glow 1.36s ease-out both}
+.litArt,.box[data-action=art]{isolation:isolate;position:relative}
+.backlight{position:absolute;inset:0;pointer-events:none}
+.backlight:before,.backlight:after{content:"";position:absolute;inset:0;background:var(--light) center/contain no-repeat;animation:pulse 4.2s ease-in-out infinite}
+.backlight:before{filter:brightness(.12);animation-name:dim}
+.backlight:after{mix-blend-mode:screen}
+.waiting .backlight,body:has(dialog[open]) main .backlight{display:none}
+body:has(dialog[open]) :is(.mote,.beam,#dust i){animation-play-state:paused}
 [data-page=reveal] .box img{animation:light .96s both}
 .result h1{font-size:clamp(45px,5.2vw,76px);margin:16px 0}
 .why{display:flex;flex-wrap:wrap;justify-content:flex-start;margin:22px 0 30px;gap:4px 12px;color:var(--brass);font-size:16px;text-align:left;line-height:1.65}
@@ -241,7 +263,7 @@ textarea::placeholder{color:#a9b4c4}textarea#prompt{height:144px;font-size:14px}
 @media(max-width:595px){
   .inside{padding:4px 20px 22px}.cap{padding:11px 12px 6px 20px}.cap h2{font-size:27px}
   .shelf{grid-template-columns:repeat(2,1fr)}
-  .specimen{display:block;text-align:center}.portrait{max-height:44svh;margin-bottom:15px}
+  .specimen{display:block;text-align:center}.portrait{max-height:44svh}.specimen .litArt{margin-bottom:15px}
   .specimen .written{margin:10px 0}
   .featured{gap:14px;grid-template-columns:34% 1fr;padding-bottom:13px}
   .featured b{font-size:24px}.featured span span{font-size:16px}.featured strong{margin-top:6px}
@@ -398,13 +420,24 @@ textarea::placeholder{color:#a9b4c4}textarea#prompt{height:144px;font-size:14px}
 @keyframes find{from{filter:brightness(.35);transform:translate(var(--dx),var(--dy))}to{filter:brightness(1);transform:none}}
 @keyframes unveil{from{background:#090c18;transform:scale(1.4)}to{background:transparent;transform:none}}
 @keyframes fly{0%,100%{opacity:0;transform:translate(3px,12px)}40%{opacity:.85}82%{opacity:.22;transform:translate(-12px,-30px)}}
+@keyframes drift{
+  0%,100%{opacity:0}
+  0%{transform:translate(0,0)}
+  20%{opacity:.94}
+  38%{transform:translate(calc(var(--dx)*.55 + 8px),calc(var(--dy)*.38));opacity:.52}
+  64%{transform:translate(calc(var(--dx)*.72 - 5px),calc(var(--dy)*.64));opacity:1}
+  100%{transform:translate(var(--dx),var(--dy))}
+}
+@keyframes pulse{0%,100%{opacity:0}50%{opacity:.65}}
+@keyframes dim{0%,100%{opacity:.17}50%{opacity:0}}
 @keyframes turn{to{transform:rotate(360deg)}}
 @keyframes breathe{0%,100%{opacity:.42}60%{opacity:.88}}
 @keyframes glow{0%{opacity:0}45%{opacity:.8}100%{opacity:0}}
 @keyframes light{from{filter:brightness(.14) saturate(.35)}to{filter:brightness(1) saturate(1)}}
 @keyframes openDoor{0%,65%{opacity:1}100%{opacity:0}}
 @keyframes push{from{transform:rotateY(0)}to{transform:rotateY(var(--angle,-91deg))}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}.shine,.opening{display:none}#dust{display:none}}
+.still *,.still *::before,.still *::after{transition:none!important;animation:none!important}
+.still :is(.shine,.opening,.backlight,.mote,#dust){display:none}
 </style>
 <!-- XiaoWei-OFL.txt
 WenKai-OFL.txt -->
@@ -422,8 +455,17 @@ WenKai-OFL.txt -->
 <div id="sky" aria-hidden="true"></div><div id="dust" aria-hidden="true"></div>
 <header>
   <button id="brand" aria-label="回到拾光集首页"><svg class="logo"><use href="#crest"/></svg>拾光集</button>
+  <button id="lights" aria-pressed="false">动效</button>
+  <button id="sound" aria-label="声音" aria-pressed="false" title="开启声音">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M3 9h4l5-4v14l-5-4H3Z"/>
+      <path class="muted" d="m16 10 5 5m0-5-5 5"/>
+      <path class="waves" d="M16 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/>
+    </svg>
+  </button>
   <button id="library" aria-haspopup="dialog"><svg><use href="#book"/></svg><span>图鉴试阅</span></button>
 </header>
+<audio id="music" preload="none" loop data-src="assets/d4e51e33845add16.mp3"></audio>
 <main id="stage" tabindex="-1"></main>
 <dialog id="panel" aria-labelledby="dialogName">
   <div class="cap"><h2 id="dialogName"></h2><button id="close" aria-label="关闭"><svg><use href="#cross"/></svg></button></div>
@@ -788,24 +830,28 @@ WenKai-OFL.txt -->
 <script type="application/json" id="art">{
  "C01":{
   "thumb":"assets/f65c9a51fc3b4dd0.webp",
+  "light":"assets/0767113a1f8764a3.webp",
   "clue":"assets/8320ee329b226c2b.webp",
   "preview":"assets/38ac8fccc44e599f.webp",
   "full":"assets/b70bbff0279c5028.webp"
  },
  "C02":{
   "thumb":"assets/69170445dcb01305.webp",
+  "light":"assets/0fc477003e421c69.webp",
   "clue":"assets/9601a45fd5074f51.webp",
   "preview":"assets/a27cdfede8e25f0a.webp",
   "full":"assets/4ce758e518947a7c.webp"
  },
  "C03":{
   "thumb":"assets/9ae9b2f25516759a.webp",
+  "light":"assets/76292a7d5028da0c.webp",
   "clue":"assets/df9bfb7e52cfc03b.webp",
   "preview":"assets/5038945d820d9873.webp",
   "full":"assets/e396d357823f12d3.webp"
  },
  "C04":{
   "thumb":"assets/35e74bfd403664c4.webp",
+  "light":"assets/5d00de1947ee5373.webp",
   "clue":"assets/af3b5c75e26b0544.webp",
   "preview":"assets/7bc57f41b4b613a2.webp",
   "full":"assets/aed07c2efd8b9424.webp"
@@ -813,36 +859,42 @@ WenKai-OFL.txt -->
  "wing":"assets/176d57404a8c5c03.webp",
  "C05":{
   "thumb":"assets/c658426ce3d616eb.webp",
+  "light":"assets/e87cbad07d2e4fb7.webp",
   "clue":"assets/c3b009df84c9e446.webp",
   "preview":"assets/4313d96f28dd5d14.webp",
   "full":"assets/87b741d6b3010b36.webp"
  },
  "C06":{
   "thumb":"assets/637b8cb22b1ac34d.webp",
+  "light":"assets/8089a60bda5f17f2.webp",
   "clue":"assets/14fae3fd84366ed3.webp",
   "preview":"assets/f23521cb423395b4.webp",
   "full":"assets/aed5ff4cab5b1f9a.webp"
  },
  "C07":{
   "thumb":"assets/43a03a1670e6a007.webp",
+  "light":"assets/3d5b9560d3d8f073.webp",
   "clue":"assets/ad9f8dae726a2038.webp",
   "preview":"assets/f562d140897a0eea.webp",
   "full":"assets/ad94f97f132802f3.webp"
  },
  "C08":{
   "thumb":"assets/205088f6b5e1311e.webp",
+  "light":"assets/ca22c4aae7789f20.webp",
   "clue":"assets/f290206f8a5a96fe.webp",
   "preview":"assets/1ef4e04dafe98c28.webp",
   "full":"assets/33ca4eb6d8fc4786.webp"
  },
  "C09":{
   "thumb":"assets/87477779e0470b8c.webp",
+  "light":"assets/e78c5af143564e6c.webp",
   "clue":"assets/d8e85af93ea068fb.webp",
   "preview":"assets/6994a33a59ace337.webp",
   "full":"assets/b2ffb713498b6774.webp"
  },
  "C10":{
   "thumb":"assets/8b42a6c74dbcf16d.webp",
+  "light":"assets/ab734ed5b3a04164.webp",
   "clue":"assets/4ad0de4230facc8c.webp",
   "preview":"assets/52585e8a6a6cf1ee.webp",
   "full":"assets/1be5e3f8232ab1b3.webp"
@@ -1119,6 +1171,20 @@ const ids=Object.keys(book.stories);
 const shareRoute=/^https?:$/.test(location.protocol)&&!['localhost','127.0.0.1','[::1]'].includes(location.hostname)
   ?location.origin+location.pathname:'';
 const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+const lights=$('#lights');
+function motion(on){
+  document.documentElement.classList.toggle('still',!on);
+  lights.setAttribute('aria-pressed',String(on));
+  lights.title=on?'关闭动效':'开启动效';
+}
+motion(!reduce.matches);
+reduce.onchange=()=>motion(!reduce.matches);
+lights.onclick=()=>{
+  const on=lights.getAttribute('aria-pressed')==='false';
+  motion(on);
+  if(on&&step===3)show(3);
+};
+const backlight=pic=>`<span class="backlight" aria-hidden="true" style="--light:url('${pic.light}')"></span>`;
 const posterFonts=[
   ['XiaoWei','assets/77836c53ce90b5fe.woff2'],
   ['WenKai','assets/f847e1168a02e343.woff2']
@@ -1175,16 +1241,78 @@ function tip(message){
   const outlet=$('#notice')||$('#toast');outlet.textContent=message;
   toastTimer=setTimeout(()=>outlet.textContent='',3600);
 }
+const sound=$('#sound'),music=$('#music');
+let audio=null;
+music.volume=.66;
+function setSound(on){
+  sound.setAttribute('aria-pressed',String(on));
+  sound.title=on?'关闭声音':'开启声音';
+  syncSound();
+}
+async function syncSound(){
+  if(document.hidden||sound.getAttribute('aria-pressed')!=='true'){
+    music.pause();
+    if(audio){audio.close();audio=null}
+    return;
+  }
+  if(audio)return;
+  const Context=window.AudioContext||window.webkitAudioContext;
+  if(!Context){setSound(false);tip('当前浏览器不支持声音。');return}
+  let ctx;
+  try{
+    ctx=audio=new Context();
+    if(!music.src||music.error)music.src=music.dataset.src;
+    await Promise.all([ctx.resume(),music.play()]);
+  }catch(err){
+    if(ctx&&ctx!==audio)return;
+    setSound(false);
+    tip(err.name==='NotAllowedError'?'请点声音按钮继续播放。':'声音未能播放，请稍后重试。');
+  }
+}
+sound.onclick=()=>setSound(sound.getAttribute('aria-pressed')!=='true');
+document.addEventListener('visibilitychange',syncSound);
+function note(hz,delay,duration,level){
+  const start=audio.currentTime+delay;
+  const osc=audio.createOscillator(),gain=audio.createGain();
+  osc.frequency.value=hz;
+  gain.gain.setValueAtTime(0,start);
+  gain.gain.linearRampToValueAtTime(level,start+.009);
+  gain.gain.exponentialRampToValueAtTime(.0001,start+duration);
+  osc.connect(gain).connect(audio.destination);
+  osc.start(start);osc.stop(start+duration);
+}
+document.addEventListener('click',e=>{
+  const button=e.target.closest('button');
+  if(!audio||!e.isTrusted||!button||button===sound||button.disabled)return;
+  note(587.33,0,.14,.075);
+  note(880,0,.09,.028);
+},true);
+function chime(){
+  if(!audio||audio.state!=='running')return;
+  const paper=audio.createBuffer(1,Math.round(.56*audio.sampleRate),audio.sampleRate);
+  const samples=paper.getChannelData(0);
+  let air=0;
+  for(let i=0;i<samples.length;i++){
+    air=.88*air+.12*(Math.random()*2-1);
+    samples[i]=air*.09*Math.sin(Math.PI*i/samples.length)**2;
+  }
+  const turn=audio.createBufferSource();
+  turn.buffer=paper;turn.connect(audio.destination);turn.start();
+  for(const [hz,delay,level] of [[587.33,.14,.11],[880,.32,.09],[1174.66,.52,.063],[1318.51,.78,.045]]){
+    note(hz,delay,1.7,level);
+    note(hz*2.008,delay,.63,level*.16);
+  }
+}
 function dialog(title,html,style=''){
   panel.className=style;$('#dialogName').textContent=title;inside.innerHTML=html;
-  if(!panel.open)panel.showModal();
+  if(!panel.open){panel.showModal();$('#close').before(sound)}
   panel.scrollTop=inside.scrollTop=0;
 }
 function closePanel(){
-  panel.close();inside.replaceChildren();
+  panel.close();$('#library').before(sound);inside.replaceChildren();
 }
 $('#close').onclick=closePanel;
-panel.oncancel=()=>inside.replaceChildren();
+panel.oncancel=e=>{e.preventDefault();closePanel()};
 panel.onclick=e=>{
   const r=panel.getBoundingClientRect();
   if(e.target===panel&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))closePanel();
@@ -1204,7 +1332,8 @@ function home(){
   step=-1;current=null;replyDraft='';
   libraryLabel();
   startPage('home',`<section class="spread home">
-    <div class="portal" aria-hidden="true"><div class="beam"></div></div>
+    <div class="portal" aria-hidden="true"><div class="beam"></div>${Array.from({length:16},(_,i)=>
+      `<i class="mote" style="left:${42+i*13%18}%;top:${53+i*11%26}%;--dx:${i*23%37-18}vw;--dy:-${24+i*7%23}svh;--time:${8+i*5%7}s;--delay:-${i*1.31}s"></i>`).join('')}</div>
     <div class="pageCopy intro">
       <div class="kicker">${icon('star')} ${year} · AI 聊天年鉴</div>
       <h1>你和 AI 聊出了<br><em>哪只神奇生物？</em></h1>
@@ -1269,8 +1398,13 @@ function specimen(id,origin){
     `<div class="turnPage"><button data-action="pagePrev" data-id="${ids.at(i-1)}">${icon('arrow')} 上一页</button>
     <button class="textLink" data-action="full">目录</button>
     <button data-action="pageNext" data-id="${ids[(i+1)%ids.length]}">下一页 ${icon('arrow')}</button></div>`;
-  dialog(a.name,`<div class="specimen"><img class="portrait" src="${art[id].preview}" alt="${a.name}纸雕画">
+  dialog(a.name,`<div class="specimen"><div class="litArt"><img class="portrait" src="${art[id].preview}" alt="${a.name}纸雕画">${backlight(art[id])}</div>
     <div><p class="written">${a.lines[0]}</p>${lore(a)}${nav}</div></div>`,'wide');
+  const next=inside.querySelector('[data-action=pageNext]');
+  if(!next)return;
+  inside.querySelector('.portrait').onload=()=>requestAnimationFrame(()=>{
+    if(next.isConnected&&panel.open&&!document.hidden)warm(art[next.dataset.id].preview);
+  });
 }
 function xiaomanPage(){
   if(!current)return trial();
@@ -1349,6 +1483,7 @@ function enter(result){
     replyDraft='';
     sessionFlag('waiting',false);
   }
+  step=-1;
   show(isQuick()?3:0);
 }
 function source(){
@@ -1410,11 +1545,11 @@ function show(n){
     if(n===0)warm(picture.preview);
   }else if(n===3){
     const locked=current.privacy==='private_only';
-    const opening=(old===2||isPreview()||(isQuick()&&old!==4))&&!reduce.matches;
+    const opening=old!==4&&lights.getAttribute('aria-pressed')==='true';
     const bridge=readXiaoman&&current.id===xiaoman.id?'小满的彩羽来自一只纸蝴蝶。你的那根呢？':traits[current.id];
     const heading=isQuick()?'凭直觉，你选出了':isPreview()?'小满遇见了':`我的 AI 回顾 · ${locked?'仅自己可见':'纸门后的相遇'}`;
     startPage('reveal',`<section class="spread result${opening?' throughDoor':''}${isPreview()?' trial':''}${isQuick()?' quickResult':''}">
-      <button data-action="art" class="box waiting" data-status="正在打开纸门…" aria-label="放大${a.name}纸雕画"><img fetchpriority="high" src="${picture.preview}" alt="${a.name}纸雕画"><span class="shine"></span>
+      <button data-action="art" class="box waiting" data-status="正在打开纸门…" aria-label="放大${a.name}纸雕画"><img fetchpriority="high" src="${picture.preview}" alt="${a.name}纸雕画">${backlight(picture)}<span class="shine"></span>
         ${opening?'<span class="opening" aria-hidden="true"></span>':''}</button>
       <div class="pageCopy"><div class="resultTitle"><div class="kicker${current.kind==='personal'&&!locked?' annual':''}">${icon('star')} ${heading}</div>
       <h1>${a.name}</h1></div>
@@ -1424,6 +1559,7 @@ function show(n){
     img.onload=()=>{
       if(!frame.isConnected)return;
       frame.classList.remove('waiting');
+      if(old!==4)chime();
       if(canPost())warm(picture.full);
     };
     img.onerror=()=>{frame.dataset.status='图片未加载，点此重试'};
@@ -1446,8 +1582,8 @@ function why(){
     ${keys.map(k=>`<article><h3>${title[k]} · ${label(k,fields[k])}</h3><p>${safe(notes[k])}</p></article>`).join('')}
     ${current.kind==='personal'?'<button class="border" data-action="redo">换一份 AI 回复</button>':''}<button class="gold" data-action="close">${step===4?'回到分享页':'回到揭晓页'}</button>`);
 }
-function zoom(uri,alt){
-  dialog(alt,`<img id="large" alt="${alt}"><p class="small">在手机上可用双指放大。</p>`,'enlarge');$('#large').src=uri;
+function zoom(uri,alt,picture){
+  dialog(alt,`<div class="litArt"><img id="large" alt="${alt}">${picture?backlight(picture):''}</div><p class="small">在手机上可用双指放大。</p>`,'enlarge');$('#large').src=uri;
 }
 async function copyText(text,ok){
   const notice=$('#notice');
@@ -1622,7 +1758,7 @@ function actions(action,button){
       if(button.classList.contains('waiting')){
         const img=button.querySelector('img');
         if(img.complete){button.dataset.status='正在打开纸门…';img.src=art[current.id].preview}
-      }else zoom(art[current.id].full,current.a.name);
+      }else zoom(art[current.id].full,current.a.name,art[current.id]);
       break;
     case 'retryPoster':preparePoster();break;
     case 'zoom':zoom($('#png').src,'长按图片保存');break;
@@ -1670,7 +1806,7 @@ stage.addEventListener('touchend',e=>{
   if(Math.abs(delta)>65&&Math.abs(delta)>2*Math.abs(dy))move(delta<0?1:-1);
 },{passive:true});
 document.documentElement.style.setProperty('--door',`url("${art.door}")`);
-$('#dust').innerHTML=Array.from({length:28},(_,i)=>`<i style="left:${(i*37+12)%100}%;top:${(i*53+1)%100}%;animation-delay:-${i*.77}s;animation-duration:${5+i%5}s"></i>`).join('');
+$('#dust').innerHTML=Array.from({length:12},(_,i)=>`<i style="left:${(i*37+12)%100}%;top:${(i*53+1)%100}%;animation-delay:-${i*.77}s;animation-duration:${5+i%5}s"></i>`).join('');
 home();
 if(sessionFlag('waiting')){
   inputDialog();
