@@ -168,6 +168,7 @@ body:has(dialog[open]){overflow:hidden}
 }
 .answersToAI button:hover,.answersToAI button:focus-visible{background:#e0b05a24;border-color:var(--brass)}
 .answersToAI span,.journey p{text-wrap:balance}
+.answersToAI .phrases{word-break:keep-all;overflow-wrap:anywhere}
 .answersToAI svg{width:19px;color:var(--brass)}
 .quickLinks{display:flex;gap:24px;margin:8px 0 20px}
 .quickLinks button.textLink{margin:0}
@@ -1018,7 +1019,7 @@ const scenes={
     prompt:'AI 说，有些灯塔靠不同的闪光节奏让船员认出位置。你想怎么接？',
     replies:[
       ['谨慎求证','那船员只能认出灯塔，还是也能给它回信？'],
-      ['熟人闲聊','我跟你说，听得我都想拿手电筒给对面楼打个招呼了。']
+      ['熟人闲聊','我跟你说，','听得我都想','拿手电筒','给对面楼','打个招呼了。']
     ]
   },
   '11':{
@@ -1072,7 +1073,7 @@ function question(path=''){
       <div class="kicker">第 ${n+1} 题 / 共 3 题</div>
       <h3 id="sceneTitle" tabindex="-1">${scene.title}</h3>
       <p>${scene.prompt}</p>
-      <div class="answersToAI">${scene.replies.map(([,text],bit)=>`<button data-pick="${bit}"><span>${text}</span>${icon('arrow')}</button>`).join('')}</div>
+      <div class="answersToAI">${scene.replies.map(([, ...phrases],bit)=>`<button data-pick="${bit}"><span class="${phrases.length>1?'phrases':''}">${phrases.join('<wbr>')}</span>${icon('arrow')}</button>`).join('')}</div>
     </section>
     <button class="textLink" id="questionBack">${n?'上一题':isQuick()?'回到快测结果':'回到 AI 整理'}</button>`,'quickPanel');
   $('#questionBack').onclick=()=>{
@@ -1096,9 +1097,9 @@ function question(path=''){
 function quickAnswers(path){
   const fields={},notes={};
   for(const [i,k] of keys.entries()){
-    const [value,reply]=scenes[path.slice(0,i)].replies[path[i]];
+    const [value,...phrases]=scenes[path.slice(0,i)].replies[path[i]];
     fields[k]=value;
-    notes[k]=reply;
+    notes[k]=phrases.join('');
   }
   return {fields,notes};
 }
