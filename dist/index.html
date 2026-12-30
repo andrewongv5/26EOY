@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN" class="still">
+<html lang="zh-CN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -115,17 +115,17 @@ body:has(dialog[open]) :is(.mote,.beam,#dust i){animation-play-state:paused}
 .result h1{font-size:clamp(45px,5.2vw,76px);margin:16px 0}
 .why{display:flex;flex-wrap:wrap;justify-content:flex-start;margin:22px 0 30px;gap:4px 12px;color:var(--brass);font-size:16px;text-align:left;line-height:1.65}
 .why small{width:100%;font-size:14px;color:var(--mist)}
-.why svg{width:18px}.result .textLink{margin-left:24px}
+.why svg{width:18px}
 .edit{margin:12px 0 20px}.edit button{font-size:15px;color:var(--brass);border-bottom:1px solid #e9cd955c}
 .suggestion{width:100%;padding:10px 0;border-top:1px solid var(--edge);text-align:left;justify-content:flex-start;font:18px/1.5 var(--ink)}
 .row{display:flex;gap:14px;align-items:center}.row>*{flex:1}.result .row{margin:18px 0 8px}
-[data-page=poster] .textLink{margin-left:0}
 .posterLinks{display:flex;align-items:center;flex-wrap:wrap;gap:0 22px}
 [data-page=poster] h1{font-size:clamp(37px,4vw,58px)}
 dialog{color:var(--paper);background:#101d2e;border:1px solid #d6b17666;border-radius:18px;box-shadow:0 22px 90px #000b;padding:0;max-height:90svh;width:min(540px,94vw);max-width:94vw;margin:auto;overflow:auto;overscroll-behavior:contain}
 dialog[open]{animation:arrive .26s both}dialog::backdrop{background:#030912d9;backdrop-filter:blur(9px)}
 body:has(dialog[open]){overflow:hidden}
 .cap{display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;padding:16px 18px 8px 28px;background:#101d2efa;z-index:3}
+#close:focus-visible{outline-offset:-8px;border-radius:11px}
 .cap h2{font-size:31px}.inside{padding:6px 28px 28px;overflow-wrap:anywhere}
 .inside .help{font-size:16px;color:#dee1e6;margin-bottom:12px}
 .inside .small{margin:7px 0}.inside>.gold,.inside>.textLink,.inside>.border{width:100%;margin-top:12px}
@@ -159,8 +159,6 @@ body:has(dialog[open]){overflow:hidden}
 .riddle img{width:min(46vw,23svh,200px);margin:6px auto 21px}
 .riddle p{font:20px/1.7 var(--ink);text-align:left}
 .turn{margin:0 0 16px;font:20px/1.55 var(--ink);color:var(--brass)}
-.result .clueLink{display:flex;margin:8px 0 0;font-size:15px}
-.shortLink{display:none}
 .turnPage{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid var(--edge)}
 .turnPage button{font-size:16px;gap:5px;white-space:nowrap}
 .turnPage button:first-child svg{transform:rotate(180deg)}
@@ -192,7 +190,7 @@ body:has(dialog[open]){overflow:hidden}
 .answersToAI span,.journey p{text-wrap:balance}
 .answersToAI .phrases{word-break:keep-all;overflow-wrap:anywhere}
 .answersToAI svg{width:19px;color:var(--brass)}
-.quickLinks{display:flex;gap:24px;margin:8px 0 20px}
+.quickLinks{display:flex;margin:8px 0 20px}
 .quickLinks button.textLink{margin:0}
 .quickResult .row{margin:10px 0 0}
 .quickResult .row button{padding:0 10px;white-space:nowrap}
@@ -243,8 +241,6 @@ textarea::placeholder{color:#a9b4c4}textarea#prompt{height:144px;font-size:14px}
   .result h1{margin:10px 0;font-size:clamp(34px,9vw,50px)}
   .result .written{font-size:clamp(18px,4.7vw,23px);line-height:1.53}
   .why{margin:7px auto 10px;text-align:center;font-size:15px;gap:0 8px}.why small{font-size:13px}
-  .result .textLink{margin-left:15px}
-  .result .clueLink{margin:5px auto 0}
   .turn{font-size:clamp(15px,4.1vw,18px);margin:0 auto 12px;text-wrap:balance}
   .gold,.border{min-height:50px;padding:0 21px;font-size:16px;gap:10px}
   .story .gold{min-width:216px}
@@ -261,6 +257,7 @@ textarea::placeholder{color:#a9b4c4}textarea#prompt{height:144px;font-size:14px}
   .result.quickResult .row button{padding:0 7px}
 }
 @media(max-width:595px){
+  dialog{border-radius:14px}
   .inside{padding:4px 20px 22px}.cap{padding:11px 12px 6px 20px}.cap h2{font-size:27px}
   .shelf{grid-template-columns:repeat(2,1fr)}
   .specimen{display:block;text-align:center}.portrait{max-height:44svh}.specimen .litArt{margin-bottom:15px}
@@ -321,7 +318,7 @@ textarea::placeholder{color:#a9b4c4}textarea#prompt{height:144px;font-size:14px}
   .answersToAI button{padding:9px 11px}
   .quickPanel .inside>.textLink{margin-top:5px}
 }
-@media(max-width:365px){.result .textLink{margin-left:6px;font-size:14px}.result .gold{padding:0 13px}.kicker{font-size:12px}}
+@media(max-width:365px){.result .textLink{font-size:14px}.result .gold{padding:0 13px}.kicker{font-size:12px}}
 @media(max-height:625px) and (max-width:840px){
   .inputPanel #raw{height:88px;min-height:88px}
   .inputPanel .inside>.border,.inputPanel .inside>.gold{margin-top:4px;min-height:44px}
@@ -351,14 +348,12 @@ textarea::placeholder{color:#a9b4c4}textarea#prompt{height:144px;font-size:14px}
   .result .card{max-height:min(128vw,734px);margin:0}
   .resultTitle{display:flex;align-items:center;justify-content:center;gap:9px}
   .resultTitle .kicker{letter-spacing:.04em;gap:4px;font-size:13px}
-  .resultTitle .annual,.result .turn,.why span,.why svg,.clueLink span:first-child{display:none}
+  .resultTitle .annual,.result .turn,.why span,.why svg{display:none}
   .resultTitle h1{margin:0;font-size:clamp(28px,8vw,39px);line-height:1.16}
   .result .written{margin:4px auto 0;font-size:clamp(16px,4.3vw,20px);line-height:1.4;text-wrap:balance}
-  .revealNav{display:grid;grid-template-columns:auto auto;justify-content:center;justify-items:center;column-gap:24px}
-  .trial .revealNav{grid-template-columns:auto}
-  .revealNav .gold{grid-area:2/1/3/-1;width:100%;min-width:210px}
-  .result .why,.result .clueLink,.result .quickLinks,.result .row,.result .edit{margin:0}
-  .shortLink{display:inline}
+  .revealNav{display:grid;justify-content:center;justify-items:center}
+  .revealNav .gold{width:100%;min-width:210px}
+  .result .why,.result .quickLinks,.result .row,.result .edit{margin:0}
   .why small,.result .textLink{font-size:15px}
   .why small{text-decoration:underline;text-underline-offset:6px;text-decoration-color:#eac58366;color:var(--brass)}
   .result :is(.gold,.border){min-height:46px}
@@ -410,7 +405,6 @@ textarea::placeholder{color:#a9b4c4}textarea#prompt{height:144px;font-size:14px}
   .spread:not(.home) .rule{font-size:17px}.story .gold{margin-top:6px}
   .spread:not(.home) .gold,.spread:not(.home) .border{min-height:44px;font-size:15px;padding:0 13px}
   .turn{margin:0 0 6px;font-size:15px}
-  .result .clueLink{display:inline-flex;font-size:14px;margin:0 0 0 8px}
   [data-page] .spread.result .box{min-width:0;width:min(34vw,calc(75svh - 78px));margin:0}
   .lens{margin:0;width:min(31vw,58svh)}
   .spread:not(.home) .edit{margin:5px 0}
@@ -455,7 +449,7 @@ WenKai-OFL.txt -->
 <div id="sky" aria-hidden="true"></div><div id="dust" aria-hidden="true"></div>
 <header>
   <button id="brand" aria-label="回到拾光集首页"><svg class="logo"><use href="#crest"/></svg>拾光集</button>
-  <button id="lights" aria-pressed="false">动效</button>
+  <button id="lights" aria-pressed="true" title="关闭动效">动效</button>
   <button id="sound" aria-label="声音" aria-pressed="false" title="开启声音">
     <svg viewBox="0 0 24 24" aria-hidden="true">
       <path d="M3 9h4l5-4v14l-5-4H3Z"/>
@@ -465,7 +459,8 @@ WenKai-OFL.txt -->
   </button>
   <button id="library" aria-haspopup="dialog"><svg><use href="#book"/></svg><span>图鉴试阅</span></button>
 </header>
-<audio id="music" preload="none" loop data-src="assets/d4e51e33845add16.mp3"></audio>
+<!-- 萤火圆舞曲 · 乐器采样：Versilian Studios / Sam Gossner、Ivy Audio / Simon Dalzell，VSCO 2 CE (CC0) https://github.com/sgossner/VSCO-2-CE -->
+<audio id="music" preload="none" loop data-src="assets/d72a99e9496ec057.mp3"></audio>
 <main id="stage" tabindex="-1"></main>
 <dialog id="panel" aria-labelledby="dialogName">
   <div class="cap"><h2 id="dialogName"></h2><button id="close" aria-label="关闭"><svg><use href="#cross"/></svg></button></div>
@@ -1177,7 +1172,6 @@ function motion(on){
   lights.setAttribute('aria-pressed',String(on));
   lights.title=on?'关闭动效':'开启动效';
 }
-motion(!reduce.matches);
 reduce.onchange=()=>motion(!reduce.matches);
 lights.onclick=()=>{
   const on=lights.getAttribute('aria-pressed')==='false';
@@ -1509,17 +1503,14 @@ function footer(){
     ${end}</div>`;
 }
 function revealActions(){
-  if(isQuick())return `<div class="quickLinks"><button class="textLink" data-action="why">为什么是它？</button>
-    <button class="textLink" data-action="gallery">金线与来信</button></div>
+  if(isQuick())return `<div class="quickLinks"><button class="textLink" data-action="why">为什么是它？</button></div>
     <p class="turn">${current.hook}</p>
     <div class="row"><button class="gold" data-action="input">看看聊天里的我</button>
     <button class="border" data-action="next">做成分享图</button></div>`;
   const link=`<button class="why" data-action="why"><span>${keys.map(k=>label(k,current.fields[k])).join('　·　')}</span> ${icon('arrow')}<small>为什么是它？</small></button>`;
   if(isPreview())return `<div class="revealNav">${link}<p class="turn">你和 AI 聊天时，藏着什么小习惯？</p>
     <button class="gold" data-action="input">看看我聊出了谁 ${icon('arrow')}</button></div>`;
-  const clueLink=current.id==='C03'?'原来，金线通向你。去拆信':current.id==='C06'?'信使来了。去找金线':'揭开金线和来信的谜底';
-  return `<div class="revealNav">${link}<button class="gold" data-action="${canPost()?'next':'why'}">${canPost()?'做成分享图':'回看我的线索'} ${icon('arrow')}</button>
-    <button class="textLink clueLink" data-action="gallery"><span>${clueLink}</span><span class="shortLink">金线与来信</span></button></div>`;
+  return `<div class="revealNav">${link}<button class="gold" data-action="${canPost()?'next':'why'}">${canPost()?'做成分享图':'回看我的线索'} ${icon('arrow')}</button></div>`;
 }
 function show(n){
   if(!current||n<0||n>4||(n===4&&!canPost())||(isQuick()&&n<3)||(isPreview()&&n!==0&&n!==3))return;
@@ -1649,7 +1640,6 @@ async function preparePoster(){
     <div class="row"><button id="download" data-action="download" class="gold" disabled>${icon('save')} 保存图片</button><button class="border" data-action="copy" aria-haspopup="dialog">复制分享文案</button></div>
     <div class="posterLinks">
       <button class="textLink" data-action="why" aria-haspopup="dialog">为什么是它？</button>
-      <button class="textLink" data-action="gallery">金线与来信</button>
       ${navigator.share&&navigator.canShare?'<button class="textLink share" data-action="share" disabled>分享给朋友</button>':''}
     </div>${isQuick()?'<button class="textLink quickAI" data-action="input">看看聊天里的我</button>':''}</div></section>${footer()}`);
   const seq=sequence;
